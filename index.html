@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست رادار Masked Chat</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.9.6/lottie.min.js"></script>
+    <style>
+        body { background: #0f172a; color: white; text-align: center; font-family: sans-serif; margin: 0; padding: 20px; }
+        #radar-container { width: 250px; height: 250px; margin: 30px auto; }
+        .btn { background: #38bdf8; color: #0f172a; border: none; padding: 15px 30px; border-radius: 12px; font-weight: bold; width: 100%; font-size: 16px; }
+        .status { color: #7dd3fc; margin-bottom: 10px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h3>🌐 رادار جستجوی Masked Chat</h3>
+    <p class="status">در حال اسکن فرکانس‌های اطراف...</p>
+    
+    <div id="radar-container"></div> <button class="btn" onclick="sendToBot()">تایید و شروع چت</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // مینی‌اپ را تمام‌صفحه کن
+
+        // لود کردن انیمیشن رادار آماده از دیتابیس Lottie
+        lottie.loadAnimation({
+            container: document.getElementById('radar-container'),
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            path: 'https://assets9.lottiefiles.com/packages/lf20_6fw8z7ez.json' // لینک انیمیشن آماده
+        });
+
+        function sendToBot() {
+            tg.sendData("RADAR_START_MATCH"); // ارسال دستور به ربات پایتون
+            tg.close(); // بستن مینی‌اپ
+        }
+    </script>
+</body>
+</html>
